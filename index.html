@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D365 Contact Center - Workstreams vs Queues Settings Comparison</title>
+
+    <!-- Fluent UI Web Components -->
+    <script type="module" src="https://unpkg.com/@fluentui/web-components"></script>
+
+    <!-- Fluent UI Icons -->
+    <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with Fluent Design -->
+        <header class="fluent-header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="4" fill="url(#gradient)"/>
+                        <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#0078D4"/>
+                                <stop offset="100%" stop-color="#106EBE"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1 class="fluent-title">Dynamics 365 Contact Center</h1>
+                    <p class="fluent-subtitle">Channels, Workstreams & Queues Settings Comparison</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Command Bar -->
+        <div class="command-bar">
+            <div class="search-container">
+                <fluent-text-field
+                    id="searchInput"
+                    placeholder="Search settings..."
+                    appearance="outline"
+                    class="fluent-search">
+                    <span slot="start" class="search-icon">🔍</span>
+                </fluent-text-field>
+            </div>
+
+            <div class="filter-buttons">
+                <fluent-button appearance="primary" class="filter-btn active" data-filter="all">
+                    All Settings
+                </fluent-button>
+                <fluent-button appearance="stealth" class="filter-btn" data-filter="all-three">
+                    Available in All Three
+                </fluent-button>
+                <fluent-button appearance="stealth" class="filter-btn" data-filter="channel-only">
+                    Channel Only
+                </fluent-button>
+                <fluent-button appearance="stealth" class="filter-btn" data-filter="workstream-only">
+                    Workstream Only
+                </fluent-button>
+                <fluent-button appearance="stealth" class="filter-btn" data-filter="queue-only">
+                    Queue Only
+                </fluent-button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <fluent-card class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #0078D4 0%, #106EBE 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Settings</div>
+                        <div class="stat-value" id="totalSettings">0</div>
+                    </div>
+                </fluent-card>
+
+                <fluent-card class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #00B7C3 0%, #00A8B5 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Available in All</div>
+                        <div class="stat-value" id="allThreeSettings">0</div>
+                    </div>
+                </fluent-card>
+
+                <fluent-card class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #FF8C00 0%, #FF6F00 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Channel Only</div>
+                        <div class="stat-value" id="channelOnly">0</div>
+                    </div>
+                </fluent-card>
+
+                <fluent-card class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8764B8 0%, #744DA9 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V6h5.17l2 2H20v10z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Workstream Only</div>
+                        <div class="stat-value" id="workstreamOnly">0</div>
+                    </div>
+                </fluent-card>
+
+                <fluent-card class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #E74856 0%, #D13438 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Queue Only</div>
+                        <div class="stat-value" id="queueOnly">0</div>
+                    </div>
+                </fluent-card>
+            </div>
+
+            <!-- Comparison Table -->
+            <fluent-card class="table-card">
+                <div class="table-wrapper">
+                    <table class="fluent-table" id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Setting Name</th>
+                                <th class="center-align">Channel</th>
+                                <th class="center-align">Workstream</th>
+                                <th class="center-align">Queue</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </fluent-card>
+        </div>
+
+        <!-- Footer -->
+        <footer class="fluent-footer">
+            <div class="footer-content">
+                <p>Built with Microsoft Fluent Design System</p>
+                <p>Data based on Dynamics 365 Contact Center configuration options</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
